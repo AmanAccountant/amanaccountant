@@ -11,8 +11,10 @@ interface Privacy {
 }
 
 const controller = () => [
-  `${business.legalName ?? gap('legal name of the business')} is responsible for the information described in this notice. In data protection law this is called the controller.`,
-  `You can write to ${business.address ?? gap('geographic address')} or email ${business.publicEmail ?? gap('public business email')}.`,
+  `${business.legalName ?? gap('legal name of the business')}, is responsible for the information described in this notice. In data protection law this is called the controller.`,
+  business.address === ''
+    ? `You can email ${business.publicEmail ?? gap('public business email')}.`
+    : `You can write to ${business.address ?? gap('geographic address')} or email ${business.publicEmail ?? gap('public business email')}.`,
 ];
 
 const rights = () => [
@@ -91,7 +93,7 @@ const phoneOnly = (): Privacy => ({
   title: 'Privacy notice',
   description: 'How Aman Accountants handles your details when you visit this site or call.',
   intro: 'This notice explains what happens to your details when you visit this site or call me.',
-  updated: gap('date this notice was approved'),
+  updated: '28 December 2026',
   sections: [
     { heading: 'Who is responsible for your information', body: controller() },
     {
@@ -105,7 +107,7 @@ const phoneOnly = (): Privacy => ({
       heading: 'When you call',
       body: [
         'I may note your name, your phone number and what you need help with. I use this only to deal with your enquiry. It is not used for marketing and it is not sold or shared for advertising.',
-        `If you do not become a client, I delete these notes after ${gap('how long call notes are kept')}. If you do, a separate engagement letter explains how your information is handled from then on.`,
+        `If you do not become a client, I delete these notes once they are no longer needed to deal with your enquiry. If you do, a separate engagement letter explains how your information is handled from then on.`,
       ],
     },
     {
