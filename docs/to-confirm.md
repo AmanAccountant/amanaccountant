@@ -50,7 +50,7 @@ by removing the `draft()` wrapper around it, or replace the words.
 
 **Questionnaire** (`src/content/questionnaire.ts`)
 
-The whole questionnaire was added after the brief. Every line below is a draft, and so is the way answers map to services.
+The whole questionnaire was added after the brief. Aman approved the banner, title, side note, the five questions and the way answers map to services on 28 December 2026. The result and sending lines are still drafts.
 
 - Banner: "Get started". "Answer five questions. I'll show you where to start." "It takes the guesswork out of the first call. Nothing is sent until you choose to send it." Button: "Start the five questions".
 - Page title: "Five questions to get started". Side note: "Answer what you can. Nothing is sent until you press send."
@@ -58,13 +58,13 @@ The whole questionnaire was added after the brief. Every line below is a draft, 
 - Question 2, "What would you like help with?" "Choose all that apply.": the five existing needs from the service finder, plus "I'm not sure yet".
 - Question 3, "How do you keep your records today?": In accounting software. In a spreadsheet. On paper, with receipts and statements. They're behind, or not started.
 - Question 4, "Is anything due soon?": Yes, within a month. Yes, in the next few months. I've had a letter from HMRC. No. I'm planning ahead.
-- Question 5, "What does the year ahead look like?": I'm just starting out. Much the same as this year. Growing, or taking people on. There's a big decision to make.
+- Question 5, "What does the year ahead look like?": I'm just starting out. Much the same as this year. Growing the business. There's a big decision to make.
 - Result: "Based on your answers". "Here's where I'd start". "Because you said:". "This is a starting point, not advice. We'll settle what you need when we talk."
 - When nothing is clear: "Let's talk it through". "Your answers don't point to one service yet. Send them over and we'll work it out together."
 - When something is due soon: "You said something is due soon. Calling is the quickest way to reach me." **Check this is true before launch.**
 - Sending: "Send me your answers". "Add your details and I'll have your answers in front of me when I reply." "Anything to add?" "Optional. Leave out bank details and National Insurance numbers." Button: "Send my answers".
 
-- [ ] **The mapping from answers to services.** Aman should read the points in `src/content/questionnaire.ts` and say whether each answer points where he would point. In particular: a deadline hints at both tax returns and year-end accounts; a letter from HMRC points to tax returns; growth points to business advisory; a big decision points to business financial advice.
+- [x] **The mapping from answers to services.** Approved by Aman, 28 December 2026. Aman should read the points in `src/content/questionnaire.ts` and say whether each answer points where he would point. In particular: a deadline hints at both tax returns and year-end accounts; a letter from HMRC points to tax returns; growth points to business advisory; a big decision points to business financial advice.
 
 **Privacy notice** (`src/content/privacy.ts`)
 
