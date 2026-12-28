@@ -2,9 +2,12 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { adapter } from './adapter';
 import generatedCss from './integrations/generated-css';
-import launchChecks from './integrations/launch-checks';
+import launchChecks, { isProduction } from './integrations/launch-checks';
 
-const site = process.env.PUBLIC_SITE_URL || 'http://localhost:3170';
+const building = process.argv.includes('build');
+const site =
+  process.env.PUBLIC_SITE_URL ||
+  (building && isProduction() ? 'https://amanaccountant.co.uk' : 'http://localhost:3170');
 
 export default defineConfig({
   site,

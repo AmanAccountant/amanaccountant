@@ -128,7 +128,7 @@ npm run deploy:preview
 
 3. In Resend, verify the sending domain and create an API key.
 4. In the Cloudflare dashboard, open the Worker's Settings, then Variables and secrets. Add `ENQUIRY_TO`, `ENQUIRY_FROM` and `RESEND_API_KEY` as secrets, under Production and under Previews Base. Previews made before that do not pick them up.
-5. `PUBLIC_SITE_URL` is read when the site is built, so set it in the shell that runs the deploy, or as a build variable if Cloudflare builds from GitHub.
+5. A production build uses `https://amanaccountant.co.uk`. To give a preview its own address, or to change the domain, set `PUBLIC_SITE_URL`. It is read when the site is built, so set it in the shell that runs the deploy, or as a build variable if Cloudflare builds from GitHub.
 6. On the preview, check:
    - an enquiry arrives in the private inbox, and replying goes to the visitor;
    - the response headers include HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'` (from `public/_headers`, and `src/lib/security-headers.ts` for `/enquiry`);

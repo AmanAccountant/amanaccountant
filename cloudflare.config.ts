@@ -18,6 +18,8 @@ export default defineConfig(({ isPreview }) => ({
     env: isPreview
       ? {}
       : { ENQUIRY_TO: bindings.secret(), ENQUIRY_FROM: bindings.secret(), RESEND_API_KEY: bindings.secret() },
+    // Attached by the first production deploy. Previews never touch it.
+    domains: ['amanaccountant.co.uk'],
     workersDev: true,
     previewUrls: true,
   },

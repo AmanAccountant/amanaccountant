@@ -118,7 +118,7 @@ replace the `gap()` call with the real value. When none remain, the production b
 
 ## 5. Launch
 
-1. Add the domain to `domains` in `cloudflare.config.ts`; its DNS must be on Cloudflare. Set `PUBLIC_SITE_URL` to the final address.
+1. `amanaccountant.co.uk` is in `cloudflare.config.ts` and its DNS is on Cloudflare. Its two old GoDaddy parking A records must be replaced when the domain is attached.
 2. Make sure `PUBLIC_SHOW_SAMPLES` is not set, and the three enquiry secrets are set under Production.
 3. Run `npm run deploy:production`. The launch checks run; the build must pass without changes to them.
 4. Send one real enquiry through the live site.
