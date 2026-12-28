@@ -11,7 +11,7 @@ test.describe('service panels', () => {
     await expect(panel).toBeVisible();
     await expect(panel).toContainText('Good for');
     await expect(panel).toContainText('What to have ready');
-    await expect(panel).toContainText('Letters from HMRC');
+    await expect(panel).toContainText('Any letters from HMRC');
     // Focus stays inside while tabbing all the way round.
     for (let i = 0; i < 6; i++) {
       await page.keyboard.press('Tab');
@@ -68,7 +68,7 @@ test.describe('service finder', () => {
     await expect(finder.getByRole('heading', { name: 'What do you need?' })).toBeFocused();
     await finder.getByRole('button', { name: 'Send a tax return' }).click();
     await expect(finder.getByRole('heading', { name: 'Tax returns' })).toBeVisible();
-    await expect(finder).toContainText('Tax reference number');
+    await expect(finder).toContainText('Unique Taxpayer Reference (UTR), if you have one');
     // It suggests a service. It never works anything out.
     await expect(finder).not.toContainText(/£|\d+%/);
     await finder.getByRole('link', { name: 'Ask about this' }).click();
