@@ -1,4 +1,3 @@
-import { draft } from './draft';
 
 export type ServiceId = 'accounting' | 'accounts' | 'tax-returns' | 'advisory' | 'financial-advice';
 
@@ -18,11 +17,11 @@ export const services: Service[] = [
     name: 'Accounting services',
     description: 'Financial records kept accurate and useful.',
     icon: 'ledger',
-    goodFor: draft('Sole traders, small companies and landlords'),
+    goodFor: 'Sole traders, small companies and landlords',
     haveReady: [
-      draft('Bank statements'),
-      draft('Sales and purchase records'),
-      draft('Access to any bookkeeping software'),
+      'Bank statements',
+      'Sales and purchase records',
+      'Access to any bookkeeping software',
     ],
   },
   {
@@ -30,11 +29,11 @@ export const services: Service[] = [
     name: 'Accounts preparation and submission',
     description: 'Year-end accounts prepared and filed.',
     icon: 'filed',
-    goodFor: draft('Small companies and sole traders'),
+    goodFor: 'Small companies and sole traders',
     haveReady: [
-      draft("Last year's accounts"),
-      draft("This year's records"),
-      draft('Company number, if there is one'),
+      "Last year's accounts",
+      "This year's records",
+      'Company number, if there is one',
     ],
   },
   {
@@ -42,11 +41,11 @@ export const services: Service[] = [
     name: 'Tax returns',
     description: 'For individuals, sole traders, landlords and companies.',
     icon: 'tax',
-    goodFor: draft('Individuals, sole traders, landlords and companies'),
+    goodFor: 'Individuals, sole traders, landlords and companies',
     haveReady: [
-      draft('Tax reference number'),
-      draft('Records of income and expenses'),
-      draft('Letters from HMRC'),
+      'Unique Taxpayer Reference (UTR), if you have one',
+      'Records of income and expenses',
+      'Any letters from HMRC',
     ],
   },
   {
@@ -54,19 +53,19 @@ export const services: Service[] = [
     name: 'Business advisory',
     description: 'Cash flow, structure and growth.',
     icon: 'advice',
-    goodFor: draft('Small companies and sole traders'),
-    haveReady: [draft('Recent accounts'), draft('The decision or problem on your mind')],
+    goodFor: 'Small companies and sole traders',
+    haveReady: ['Recent accounts', 'The decision or problem on your mind'],
   },
   {
     id: 'financial-advice',
     name: 'Business financial advice',
     description: 'Budgeting, forecasting and planning decisions.',
     icon: 'plan',
-    goodFor: draft('Small companies and sole traders'),
+    goodFor: 'Small companies and sole traders',
     haveReady: [
-      draft('Recent accounts'),
-      draft('Expected income and costs'),
-      draft('Plans for the year ahead'),
+      'Recent accounts',
+      'Expected income and costs',
+      'Plans for the year ahead',
     ],
   },
 ];

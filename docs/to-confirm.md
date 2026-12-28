@@ -38,13 +38,13 @@ by removing the `draft()` wrapper around it, or replace the words.
 
 - What should I send with my first enquiry? "Just a line or two about what you need. Please leave out bank details and National Insurance numbers."
 
-**Service panels: "Good for" and "What to have ready"** (`src/content/services.ts`)
+**Service panels: "Good for" and "What to have ready"** (`src/content/services.ts`) (approved by Aman, 28 December 2026)
 
 | Service | Good for | What to have ready |
 |---|---|---|
 | Accounting services | Sole traders, small companies and landlords | Bank statements. Sales and purchase records. Access to any bookkeeping software |
 | Accounts preparation and submission | Small companies and sole traders | Last year's accounts. This year's records. Company number, if there is one |
-| Tax returns | Individuals, sole traders, landlords and companies | Tax reference number. Records of income and expenses. Letters from HMRC |
+| Tax returns | Individuals, sole traders, landlords and companies | Unique Taxpayer Reference (UTR), if you have one. Records of income and expenses. Any letters from HMRC |
 | Business advisory | Small companies and sole traders | Recent accounts. The decision or problem on your mind |
 | Business financial advice | Small companies and sole traders | Recent accounts. Expected income and costs. Plans for the year ahead |
 
