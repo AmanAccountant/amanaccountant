@@ -1,0 +1,21 @@
+---
+// Home page banner that leads to the questionnaire.
+import { questionnaire, questions } from '../content/questionnaire';
+import { d } from '../lib/build-env';
+const copy = questionnaire.banner;
+---
+<section class="section wrap" id="start" aria-labelledby="start-h">
+  <div class="start-banner on-dark">
+    <div class="start-banner-text">
+      <p class="data" {...d(copy.label)}>{copy.label}</p>
+      <h2 id="start-h" {...d(copy.heading)}>{copy.heading}</h2>
+      <p {...d(copy.text)}>{copy.text}</p>
+    </div>
+    <div class="start-banner-go">
+      <ol class="finder-progress" aria-hidden="true">
+        {questions.map(() => <li></li>)}
+      </ol>
+      <a class="btn btn-large" href={questionnaire.path}><span {...d(copy.button)}>{copy.button}</span></a>
+    </div>
+  </div>
+</section>

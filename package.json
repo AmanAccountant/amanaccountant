@@ -1,0 +1,40 @@
+{
+  "name": "aman-accountants",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev --port 3170",
+    "build": "SITE_ENV=preview astro build",
+    "build:production": "SITE_ENV=production astro build",
+    "build:local": "ADAPTER=node SITE_ENV=preview astro build",
+    "deploy:preview": "cf previews deploy",
+    "deploy:production": "cf deploy",
+    "start:local": "HOST=localhost PORT=3171 node ./dist/server/entry.mjs",
+    "check": "astro check",
+    "test": "playwright test",
+    "screens": "node scripts/screens.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "screens:states": "node scripts/states.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/node": "^11.2.2",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@playwright/test": "^1.66.1",
+    "cf": "^1.4.0",
+    "lighthouse": "^13.9.1",
+    "typescript": "^6.0.3"
+  }
+}

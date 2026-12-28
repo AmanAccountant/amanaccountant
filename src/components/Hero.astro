@@ -1,0 +1,19 @@
+---
+import { hero } from '../content/site';
+// April to March. One letter on phones, the rest of the name from 560px.
+const months = ['April', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'March'];
+---
+<section class="hero" data-hero>
+  <div class="year" data-year aria-hidden="true">
+    {months.map((m) => <i class:list={[m === 'Jan' && 'due']}><span>{m[0]}<b>{m.slice(1)}</b></span></i>)}
+  </div>
+  <h1 class="display">
+    {hero.headline.map((line) => <span>{line}</span>)}
+  </h1>
+  <p class="lead">{hero.lead}</p>
+  <div class="hero-actions">
+    <a class="btn btn-large" href="#enquiry"><span>{hero.primary}</span></a>
+    <a class="link" href="#services">{hero.secondary}</a>
+  </div>
+  <button class="pause" type="button" aria-label="Pause background motion" aria-pressed="false" data-pause></button>
+</section>

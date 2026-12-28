@@ -1,0 +1,15 @@
+---
+import { faq, faqSection as copy } from '../content/faq';
+import { d } from '../lib/build-env';
+---
+<section class="section wrap" id="questions" aria-labelledby="questions-h">
+  <h2 class="section-head" id="questions-h">{copy.heading}</h2>
+  <div class="faq">
+    {faq.map((item, i) => (
+      <details name="faq" open={i === 0}>
+        <summary>{item.q}</summary>
+        <p {...d(item.a)}>{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

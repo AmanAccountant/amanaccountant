@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import BusinessDetails from '../components/BusinessDetails.astro';
+import { privacy } from '../content/privacy';
+import { GAP_OPEN } from '../content/draft';
+import { production } from '../lib/build-env';
+
+// Split a line into plain text and gaps, so each gap can be marked for the reviewer.
+const parts = (text: string) =>
+  text.split(/(\[\[To confirm: [^\]]*\]\])/).filter(Boolean).map((t) => ({ t, gap: t.startsWith(GAP_OPEN) }));
+---
+<Base title={privacy.title} path="/privacy" description="How Aman Accountants handles the details you send through the enquiry form.">
+  <div class="page wrap">
+    <h1>{privacy.title}</h1>
+    {!production && (
+      <div class="notice tax draft-banner" data-draft>
+        <span><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>
+        <div><strong>Draft for Aman to approve</strong>The marked gaps must be filled before launch.</div>
+      </div>
+    )}
+    <div class="prose">
+      <p class="lead">{privacy.intro}</p>
+      {privacy.sections.map((section) => (
+        <>
+          <h2>{section.heading}</h2>
+          {section.body.map((line) => (
+            <p>{parts(line).map((p) => (p.gap ? <span class="gap-mark">{p.t}</span> : p.t))}</p>
+          ))}
+        </>
+      ))}
+      <BusinessDetails />
+      <p class="caption">Last updated: {parts(privacy.updated).map((p) => (p.gap ? <span class="gap-mark">{p.t}</span> : p.t))}</p>
+    </div>
+  </div>
+</Base>

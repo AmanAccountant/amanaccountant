@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { hero } from '../content/site';
+---
+<Base title="Page not found" path="/404" noindex>
+  <div class="page wrap">
+    <h1>That page isn't here.</h1>
+    <div class="prose">
+      <p class="lead">The link may be old, or the address mistyped.</p>
+      <div class="row">
+        <a class="btn" href="/#enquiry"><span>{hero.primary}</span></a>
+        <a class="link" href="/">Go to the home page</a>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,33 @@
+---
+// Name, email, phone and how to reply. Shared by the enquiry form and the questionnaire.
+import { enquiry as copy } from '../../content/enquiry';
+import { emptyValues, NAME_MAX, type EnquiryValues, type EnquiryErrors } from '../../lib/enquiry-schema';
+
+interface Props { values?: EnquiryValues; errors?: EnquiryErrors }
+const { values = emptyValues, errors = {} } = Astro.props;
+const f = copy.fields;
+---
+<div class="input">
+  <label for="f-name">{f.name}</label>
+  <input id="f-name" name="name" type="text" autocomplete="name" required maxlength={NAME_MAX} value={values.name} aria-invalid={errors.name ? 'true' : undefined} aria-describedby="f-name-error" />
+  <span class="error" id="f-name-error" hidden={!errors.name}>{errors.name}</span>
+</div>
+
+<div class="input">
+  <label for="f-email">{f.email}</label>
+  <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" value={values.email} aria-invalid={errors.email ? 'true' : undefined} aria-describedby="f-email-error" />
+  <span class="error" id="f-email-error" hidden={!errors.email}>{errors.email}</span>
+</div>
+
+<div class="input">
+  <label for="f-phone">{f.phone}</label>
+  <span class="hint" id="f-phone-hint">{f.phoneHint}</span>
+  <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" value={values.phone} aria-invalid={errors.phone ? 'true' : undefined} aria-describedby="f-phone-hint f-phone-error" />
+  <span class="error" id="f-phone-error" hidden={!errors.phone}>{errors.phone}</span>
+</div>
+
+<fieldset class="choice">
+  <legend>{f.reply}</legend>
+  <label><input id="f-reply-email" type="radio" name="reply" value="email" checked={values.reply !== 'phone'} />{f.replyEmail}</label>
+  <label><input id="f-reply-phone" type="radio" name="reply" value="phone" checked={values.reply === 'phone'} />{f.replyPhone}</label>
+</fieldset>

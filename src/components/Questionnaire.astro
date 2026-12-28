@@ -1,0 +1,138 @@
+---
+// The "get started" questionnaire. One form that posts to /enquiry.
+// Without JavaScript it is one long page: five questions, then contact details.
+// With it, src/scripts/start.ts shows one question at a time and a result before sending.
+import Icon from './Icon.astro';
+import Contact from './form/Contact.astro';
+import End from './form/End.astro';
+import Sent from './form/Sent.astro';
+import { questionnaire as copy, questions } from '../content/questionnaire';
+import { enquiry } from '../content/enquiry';
+import { services } from '../content/services';
+import { site } from '../content/site';
+import { emptyValues, FIELD_ORDER, MESSAGE_MAX, type EnquiryValues, type EnquiryErrors } from '../lib/enquiry-schema';
+import { emptyAnswers, SOURCE_FIELD, SOURCE_START, type Answers } from '../lib/questionnaire';
+import { d } from '../lib/build-env';
+
+interface Props { values?: EnquiryValues; errors?: EnquiryErrors; failed?: boolean; answers?: Answers }
+const { values = emptyValues, errors = {}, failed = false, answers = emptyAnswers() } = Astro.props;
+
+const optionId = (q: string, o: string) => `q-${q}-${o}`;
+const fieldId: Record<string, string> = {
+  name: 'f-name',
+  email: 'f-email',
+  phone: 'f-phone',
+  reply: 'f-reply-email',
+  who: optionId('who', questions[0]!.options[0]!.id),
+  message: 'f-message',
+};
+const errorList = FIELD_ORDER.filter((k) => errors[k] && fieldId[k]).map((k) => ({ id: fieldId[k]!, text: errors[k]! }));
+---
+<div class="page wrap start" data-start>
+  <h1 class="start-title" {...d(copy.title)}>{copy.title}</h1>
+  <div class="start-grid">
+    <div class="start-main">
+      <form class="start-form" id="start-form" method="post" action="/enquiry" novalidate data-enquiry data-optional-message data-start-form>
+        <input type="hidden" name={SOURCE_FIELD} value={SOURCE_START} />
+
+        <div class="start-progress" data-progress hidden>
+          <ol class="finder-progress" aria-hidden="true">
+            {questions.map(() => <li></li>)}
+          </ol>
+          <p class="data" role="status" data-progress-text></p>
+        </div>
+
+        <div class="summary" role="alert" tabindex="-1" data-summary hidden={errorList.length === 0}>
+          <h2>{enquiry.summaryHeading}</h2>
+          <ul data-summary-list>
+            {errorList.map((e) => <li><a href={`#${e.id}`}>{e.text}</a></li>)}
+          </ul>
+        </div>
+
+        {questions.map((q, i) => {
+          const errorId = q.id === 'who' ? 'f-who-error' : `q-${q.id}-error`;
+          const error = q.id === 'who' ? errors.who : undefined;
+          return (
+            <fieldset class="start-step" data-step={q.id} data-multiple={q.multiple ? '' : undefined} aria-describedby={errorId}>
+              <legend><h2 tabindex="-1" {...d(q.title)}>{q.title}</h2></legend>
+              {q.hint && <p class="hint" {...d(q.hint)}>{q.hint}</p>}
+              <ul class="options">
+                {q.options.map((o) => (
+                  <li>
+                    <label {...d(o.label)}>
+                      <input
+                        id={optionId(q.id, o.id)}
+                        type={q.multiple ? 'checkbox' : 'radio'}
+                        name={q.field}
+                        value={o.id}
+                        checked={answers[q.id].includes(o.id)}
+                        data-alone={o.alone ? '' : undefined}
+                      />
+                      <span>{o.label}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              <p class="error" id={errorId} data-step-error data-message={q.multiple ? copy.chooseSome : copy.chooseOne} hidden={!error}>{error}</p>
+              <div class="start-nav" data-nav hidden>
+                <button class="btn" type="button" data-next><span {...d(i === questions.length - 1 ? copy.finish : copy.next)}>{i === questions.length - 1 ? copy.finish : copy.next}</span></button>
+                {i > 0 && <button class="text-btn" type="button" data-back>{copy.back}</button>}
+              </div>
+            </fieldset>
+          );
+        })}
+
+        <section class="start-step start-result" data-step="result" aria-labelledby="result-h" hidden>
+          <p class="data" {...d(copy.result.label)}>{copy.result.label}</p>
+          <h2 id="result-h" tabindex="-1" data-result-heading data-some={copy.result.heading} data-none={copy.result.unsureHeading} {...d(copy.result.heading)}>{copy.result.heading}</h2>
+          <p data-result-none hidden>{copy.result.unsureText}</p>
+          <ul class="start-services" data-result-list>
+            {services.map((s) => (
+              <li data-result-service={s.id} hidden>
+                <Icon name={s.icon} />
+                <div>
+                  <h3>{s.name}</h3>
+                  <p>{s.description}</p>
+                  <p class="caption" data-result-why>{copy.result.because} <span data-result-reasons></span></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="start-urgent" data-result-urgent hidden>{copy.result.urgent} <a href={site.phoneHref}>{enquiry.callLabel}, {site.phoneDisplay}</a></p>
+          <p class="caption" {...d(copy.result.note)}>{copy.result.note}</p>
+        </section>
+
+        <div class="start-step start-send" data-step="send">
+          <h2 {...d(copy.send.heading)}>{copy.send.heading}</h2>
+          <p {...d(copy.send.text)}>{copy.send.text}</p>
+          <Contact values={values} errors={errors} />
+          <div class="input">
+            <label for="f-message" {...d(copy.send.message)}>{copy.send.message}</label>
+            <span class="hint" id="f-message-hint">{copy.send.messageHint}</span>
+            <textarea id="f-message" name="message" maxlength={MESSAGE_MAX} rows="4" aria-invalid={errors.message ? 'true' : undefined} aria-describedby="f-message-hint f-message-error">{values.message}</textarea>
+            <span class="error" id="f-message-error" hidden={!errors.message}>{errors.message}</span>
+          </div>
+          <End failed={failed} label={copy.send.button} />
+        </div>
+      </form>
+      <Sent />
+      <p class="start-home"><a class="link" href="/">{copy.send.home}</a></p>
+    </div>
+
+    <aside class="start-answers" aria-labelledby="answers-h" data-answers hidden>
+      <h2 class="label" id="answers-h">{copy.answersHeading}</h2>
+      <p class="small" data-answers-empty {...d(copy.intro)}>{copy.intro}</p>
+      <dl>
+        {questions.map((q, i) => (
+          <div data-answer={q.id} hidden>
+            <dt class="caption">{q.title}</dt>
+            <dd>
+              <span data-answer-text></span>
+              <button class="text-btn" type="button" data-change={i}>{copy.change}<span class="vh"> your answer to: {q.title}</span></button>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  </div>
+</div>

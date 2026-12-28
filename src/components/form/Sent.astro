@@ -1,0 +1,8 @@
+---
+// Shown in place of the form once it has been sent from the page's own script.
+import { enquiry as copy } from '../../content/enquiry';
+---
+<div class="notice" role="status" tabindex="-1" data-sent hidden>
+  <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+  <div><strong>{copy.sent}</strong><span data-sent-text></span></div>
+</div>

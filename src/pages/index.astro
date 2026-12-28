@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import YearAtWork from '../components/YearAtWork.astro';
+import StartBanner from '../components/StartBanner.astro';
+import Picker from '../components/Picker.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Deadline from '../components/Deadline.astro';
+import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
+import Enquiry from '../components/Enquiry.astro';
+import { site } from '../content/site';
+import { services } from '../content/services';
+import { siteUrl } from '../lib/build-env';
+
+// Confirmed facts only: name, phone, URL and services. No address, hours or ratings.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: site.name,
+  url: `${siteUrl}/`,
+  telephone: site.phoneHref.replace('tel:', ''),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+    })),
+  },
+};
+---
+<Base path="/" actionBar jsonLd={jsonLd}>
+  <Hero />
+  <Services />
+  <YearAtWork />
+  <StartBanner />
+  <Picker />
+  <Testimonials />
+  <Deadline />
+  <About />
+  <Faq />
+  <Enquiry />
+</Base>

@@ -1,0 +1,18 @@
+# Sent by Cloudflare with every static file. Responses from the Worker (/enquiry) do not get these:
+# src/middleware.ts adds the same security headers there. A test keeps the two lists the same.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

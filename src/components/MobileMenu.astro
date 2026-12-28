@@ -1,0 +1,19 @@
+---
+import Logo from './Logo.astro';
+import { site, nav, hero } from '../content/site';
+---
+<dialog class="menu" id="menu" aria-label="Menu" data-menu>
+  <div class="menu-in">
+    <div class="menu-top">
+      <Logo />
+      <button class="menu-btn" type="button" data-menu-close>Close</button>
+    </div>
+    <nav aria-label="Menu">
+      {nav.map((item) => <a href={item.href} data-menu-link>{item.label}</a>)}
+    </nav>
+    <div class="menu-foot">
+      <a class="phone" href={site.phoneHref}>{site.phoneDisplay}</a>
+      <a class="btn btn-large" href="/#enquiry" data-menu-link><span>{hero.primary}</span></a>
+    </div>
+  </div>
+</dialog>

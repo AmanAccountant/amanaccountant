@@ -1,0 +1,17 @@
+---
+// The end of a form that posts to /enquiry: the hidden spam fields, the privacy line,
+// the failure message and the send button.
+import { enquiry as copy } from '../../content/enquiry';
+
+interface Props { failed?: boolean; label?: string }
+const { failed = false, label = copy.send } = Astro.props;
+---
+<div class="trap" aria-hidden="true">
+  <label for="f-website">Leave this field empty</label>
+  <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  <input name="t" type="hidden" value="" />
+</div>
+
+<p class="small">{copy.privacy} <a href="/privacy">{copy.privacyLink}</a></p>
+<p class="fail" role="alert" tabindex="-1" data-fail hidden={!failed}>{copy.failure}</p>
+<div><button class="btn" type="submit" data-send><span data-send-label>{label}</span></button></div>

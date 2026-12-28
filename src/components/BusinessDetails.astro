@@ -1,0 +1,11 @@
+---
+// Hidden until legal name, address and public email all exist in src/content/business.ts.
+import { business, businessReady } from '../content/business';
+---
+{businessReady && (
+  <address class="business small" data-business>
+    <span>{business.legalName}</span>
+    <span>{business.address}</span>
+    <a href={`mailto:${business.publicEmail}`}>{business.publicEmail}</a>
+  </address>
+)}

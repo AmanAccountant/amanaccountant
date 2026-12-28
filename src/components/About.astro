@@ -1,0 +1,20 @@
+---
+import { about } from '../content/about';
+import { d } from '../lib/build-env';
+---
+<section class="section wrap" id="about" aria-labelledby="about-h">
+  <div class:list={['about', about.portrait && 'has-portrait']}>
+    {about.portrait && <img class="portrait" src={about.portrait.src} alt={about.portrait.alt} width="800" height="1000" loading="lazy" decoding="async" />}
+    <h2 id="about-h" {...d(about.heading)}>{about.heading}</h2>
+    <div class="about-text">
+      <p class="lead">{about.text}</p>
+    </div>
+    <div class="fees" id="fees">
+      <h3>{about.feesHeading}</h3>
+      <p>{about.feesText}</p>
+    </div>
+    <ul class="facts">
+      {about.facts.map((f) => <li><b>{f.figure}</b>{f.label}</li>)}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+// One picture of the 24 pieces, in one of the four states. Decorative: the scene carries
+// a single text alternative for all of them.
+import { COUNT, MONTHS } from '../lib/scene-layout';
+interface Props { state: 1 | 2 | 3 | 4 }
+const { state } = Astro.props;
+---
+<div class="scene-pic" data-state={state} data-scene-pic aria-hidden="true">
+  {Array.from({ length: COUNT }, () => <i class="pc"><b class="pc-c"></b><b class="pc-e"></b></i>)}
+  <span class="scene-months">{MONTHS.map((m) => <span>{m}</span>)}</span>
+  <span class="scene-total"></span>
+  <span class="scene-sheet"><span class="scene-tick"><svg viewBox="0 0 32 32"><use href="#i-tick"/></svg></span></span>
+</div>

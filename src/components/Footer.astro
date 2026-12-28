@@ -1,0 +1,26 @@
+---
+import Logo from './Logo.astro';
+import BusinessDetails from './BusinessDetails.astro';
+import { site, nav, hero } from '../content/site';
+import { enquiry } from '../content/enquiry';
+---
+<footer class="site-foot on-dark">
+  <div>
+    <Logo reversed />
+    <h2>{enquiry.footerHeading}</h2>
+    <div class="row">
+      <a class="btn" href="/#enquiry"><span>{hero.primary}</span></a>
+      <a class="link" href={site.phoneHref}>{site.phoneDisplay}</a>
+    </div>
+  </div>
+  <div class="foot-side">
+    <nav aria-label="Footer" id="footer-nav">
+      <ul class="foot-nav">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/privacy">Privacy notice</a></li>
+      </ul>
+    </nav>
+    <p class="small">{site.qualification} {site.independence}</p>
+    <BusinessDetails />
+  </div>
+</footer>

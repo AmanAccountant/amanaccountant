@@ -1,0 +1,29 @@
+---
+import { deadline as copy } from '../content/site';
+import { deadlineFor } from '../lib/deadline';
+import { icsPath } from '../lib/ics';
+// A sensible value at build time. The browser corrects it for the visitor's own date.
+const info = deadlineFor();
+const p = Math.round(info.position);
+---
+<section class="section wrap" id="deadline" aria-labelledby="deadline-h">
+  <h2 class="section-head" id="deadline-h">{copy.heading}</h2>
+  <div class="deadline" data-deadline>
+    <div>
+      <p class="figure" data-days>{info.days}</p>
+      <h3 data-days-label>{info.label}</h3>
+    </div>
+    <div>
+      <div class="deadline-text">
+        <p>{copy.text}</p>
+        <a class="btn btn-secondary" href={icsPath(info.dueYear)} download data-calendar><span>{copy.calendar}</span></a>
+      </div>
+      <div class="yearbar" data-yearbar data-p={p} data-flip={p < 16 ? '' : undefined} aria-hidden="true">
+        <span class="now data" data-now>Today</span>
+        <div class="track"><div class="fill" data-fill></div></div>
+        <span class="due data">31 January</span>
+      </div>
+      <p class="data yearbar-ends" aria-hidden="true"><span>6 April</span><span>5 April</span></p>
+    </div>
+  </div>
+</section>

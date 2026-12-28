@@ -1,0 +1,26 @@
+---
+import EnquiryForm from './EnquiryForm.astro';
+import { enquiry as copy } from '../content/enquiry';
+import { site } from '../content/site';
+import type { EnquiryValues, EnquiryErrors } from '../lib/enquiry-schema';
+
+interface Props { values?: EnquiryValues; errors?: EnquiryErrors; failed?: boolean; top?: boolean }
+const { values, errors, failed, top = false } = Astro.props;
+const Heading = top ? 'h1' : 'h2';
+---
+<section class="section wrap" id="enquiry" aria-labelledby="enquiry-h" data-enquiry-section>
+  <div class="enquiry">
+    <Heading id="enquiry-h">{copy.heading}</Heading>
+    <div>
+      <EnquiryForm values={values} errors={errors} failed={failed} />
+    </div>
+    <aside class="call" aria-label={copy.callLabel}>
+      <a class="phone" href={site.phoneHref}>{site.phoneDisplay}</a>
+      <div class="call-actions">
+        <a class="link" href={site.phoneHref}>{copy.callLabel}</a>
+        <button class="text-btn" type="button" data-copy={site.phoneDisplay} data-copied={copy.copiedLabel} hidden>{copy.copyLabel}</button>
+        <span class="vh" role="status" data-copy-status></span>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+screens/
+.DS_Store
+.local-server.pid
+handover/

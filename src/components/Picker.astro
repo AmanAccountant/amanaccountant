@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { clients, clientsSection as copy } from '../content/clients';
+import { confirmedSectors } from '../content/sectors';
+---
+<section class="section wrap" id="who" aria-labelledby="who-h">
+  <h2 class="section-head" id="who-h">{copy.heading}</h2>
+  <div class="picker" data-picker>
+    <div class="picker-list" role="radiogroup" aria-labelledby="who-h">
+      {clients.map((c, i) => (
+        <label><input type="radio" name="who-pick" value={c.id} checked={i === 0} />{c.label}</label>
+      ))}
+    </div>
+    {clients.map((c) => (
+      <div class="pattern" data-pick-panel={c.id}>
+        <div class="card">
+          <h3>{c.heading}</h3>
+          <ul>{c.items.map((item) => <li><Icon name={item.icon} />{item.text}</li>)}</ul>
+          <a class="link" href="#enquiry" data-ask-who={c.id}>{c.ask}</a>
+        </div>
+      </div>
+    ))}
+  </div>
+  {confirmedSectors.length > 0 && (
+    <div class="sectors">
+      <h3 class="label">{copy.sectorsHeading}</h3>
+      <ul>{confirmedSectors.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  )}
+</section>

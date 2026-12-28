@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro';
+import { services, servicesSection as copy, finder } from '../content/services';
+import { clients } from '../content/clients';
+import { d } from '../lib/build-env';
+---
+<section class="field-band" id="services" aria-labelledby="services-h" data-services>
+  <h2 class="band-head" id="services-h">{copy.heading}</h2>
+  <div class="services">
+    {services.map((s) => (
+      <a class="tile" href="#enquiry" data-service={s.id}>
+        <Icon name={s.icon} />
+        <h3>{s.name}</h3>
+        <p class="small">{s.description}</p>
+      </a>
+    ))}
+    <div class="tile tile-dark on-dark">
+      <h3>{copy.unsureHeading}</h3>
+      <a class="btn" href="#enquiry" data-finder-open><span>{copy.unsureButton}</span></a>
+    </div>
+  </div>
+</section>
+
+<dialog class="panel" id="service-panel" data-service-panel>
+  <div class="panel-in">
+    <button class="panel-close" type="button" aria-label="Close" data-close></button>
+    {services.map((s) => (
+      <article class="finder-step" data-panel={s.id} hidden>
+        <Icon name={s.icon} />
+        <h2 id={`panel-${s.id}-h`}>{s.name}</h2>
+        <p class="lead">{s.description}</p>
+        <div class="panel-block">
+          <h3 class="label">{copy.goodFor}</h3>
+          <p {...d(s.goodFor)}>{s.goodFor}</p>
+        </div>
+        <div class="panel-block">
+          <h3 class="label">{copy.haveReady}</h3>
+          <ul class="checks">{s.haveReady.map((item) => <li {...d(item)}><span>{item}</span></li>)}</ul>
+        </div>
+        <div><a class="btn" href="#enquiry" data-ask-service={s.id}><span>{copy.ask}</span></a></div>
+      </article>
+    ))}
+  </div>
+</dialog>
+
+<dialog class="panel" id="finder" aria-labelledby="finder-h" data-finder>
+  <div class="panel-in">
+    <button class="panel-close" type="button" aria-label="Close" data-close></button>
+    <h2 class="label" id="finder-h">{copy.unsureButton}</h2>
+    <ol class="finder-progress" data-finder-progress>
+      <li data-on><span class="vh" data-finder-progress-text>Step 1 of 2</span></li>
+      <li></li>
+    </ol>
+    <section class="finder-step" data-finder-step="who">
+      <h3 tabindex="-1">{finder.whoQuestion}</h3>
+      <ul class="choices">
+        {clients.map((c) => <li><button type="button" data-finder-who={c.id}>{c.formLabel}</button></li>)}
+      </ul>
+    </section>
+    <section class="finder-step" data-finder-step="need" hidden>
+      <h3 tabindex="-1">{finder.needQuestion}</h3>
+      <ul class="choices">
+        {finder.needs.map((n) => <li><button type="button" data-finder-need={n.service}>{n.label}</button></li>)}
+      </ul>
+      <div><button class="text-btn" type="button" data-finder-back>Back</button></div>
+    </section>
+    {services.map((s) => (
+      <section class="finder-step" data-finder-step="result" data-finder-result={s.id} hidden>
+        <p class="small">{finder.resultLabel}</p>
+        <Icon name={s.icon} />
+        <h3 tabindex="-1">{s.name}</h3>
+        <p class="lead">{s.description}</p>
+        <div class="panel-block">
+          <h4 class="label">{copy.haveReady}</h4>
+          <ul class="checks">{s.haveReady.map((item) => <li><span>{item}</span></li>)}</ul>
+        </div>
+        <div class="finder-foot">
+          <a class="btn" href="#enquiry" data-ask-service={s.id} data-finder-ask><span>{copy.ask}</span></a>
+          <button class="text-btn" type="button" data-finder-back>Back</button>
+        </div>
+      </section>
+    ))}
+  </div>
+</dialog>

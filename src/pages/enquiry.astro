@@ -1,0 +1,51 @@
+---
+// The one server-rendered route. It receives the enquiry form, from a normal form post
+// (works without JavaScript) or from the page's own script (asks for JSON).
+import Base from '../layouts/Base.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Questionnaire from '../components/Questionnaire.astro';
+import { questionnaire } from '../content/questionnaire';
+import { getSecret } from 'astro:env/server';
+import { handleEnquiry } from '../lib/enquiry-server';
+import { enquiry as copy } from '../content/enquiry';
+
+export const prerender = false;
+
+if (Astro.request.method !== 'POST') return Astro.redirect('/#enquiry', 303);
+
+const outcome = await handleEnquiry(Astro.request, Astro.clientAddress, {
+  to: getSecret('ENQUIRY_TO'),
+  from: getSecret('ENQUIRY_FROM'),
+  apiKey: getSecret('RESEND_API_KEY'),
+  apiUrl: getSecret('RESEND_API_URL'),
+  siteUrl: import.meta.env.PUBLIC_SITE_URL,
+});
+
+if ((Astro.request.headers.get('accept') ?? '').includes('application/json')) {
+  const body =
+    outcome.kind === 'sent'
+      ? { ok: true }
+      : outcome.kind === 'invalid'
+        ? { ok: false, errors: outcome.errors }
+        : { ok: false, message: copy.failure };
+  return new Response(JSON.stringify(body), {
+    status: outcome.status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
+if (outcome.kind === 'sent') return Astro.redirect('/enquiry-sent', 303);
+
+Astro.response.status = outcome.status;
+Astro.response.headers.set('Cache-Control', 'no-store');
+const errors = outcome.kind === 'invalid' ? outcome.errors : {};
+---
+{outcome.answers ? (
+  <Base title={questionnaire.title} path="/enquiry" noindex>
+    <Questionnaire values={outcome.values} errors={errors} failed={outcome.kind === 'failed'} answers={outcome.answers} />
+  </Base>
+) : (
+  <Base title={copy.heading} path="/enquiry" noindex>
+    <Enquiry top values={outcome.values} errors={errors} failed={outcome.kind === 'failed'} />
+  </Base>
+)}

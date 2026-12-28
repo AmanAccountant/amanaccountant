@@ -1,0 +1,30 @@
+---
+import ScenePic from './ScenePic.astro';
+import { steps, stepsSection as copy } from '../content/steps';
+import { d } from '../lib/build-env';
+const states = [1, 2, 3, 4] as const;
+---
+<section class="section wrap scene" id="how-it-works" aria-labelledby="how-h" data-scene>
+  <h2 class="section-head" id="how-h">{copy.heading}</h2>
+  <p class="vh">{copy.alt}</p>
+  <div class="scene-grid">
+    <div class="scene-stage" data-scene-stage>
+      <ScenePic state={1} />
+      <ol class="scene-states" aria-hidden="true">
+        {copy.states.map((s, i) => <li data-on={i === 0 ? '' : undefined}>{s}</li>)}
+      </ol>
+    </div>
+    <ol class="scene-steps" data-scene-steps>
+      {steps.map((step, i) => (
+        <li class="scene-step" data-scene-step>
+          <ScenePic state={states[i]!} />
+          <div class="scene-copy">
+            <span class="scene-num" aria-hidden="true">{i + 1}</span>
+            <h3>{step.heading}</h3>
+            <p {...d(step.copy)}>{step.copy}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

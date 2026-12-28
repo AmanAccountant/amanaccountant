@@ -1,0 +1,14 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../content/site';
+---
+<header class="site-head" data-head>
+  <Logo href="/" />
+  <nav aria-label="Main">
+    {nav.map((item) => <a href={item.href} data-nav={item.id}>{item.label}</a>)}
+  </nav>
+  <div class="head-actions">
+    <a class="btn btn-secondary btn-small" href={site.phoneHref}><span>Call<span class="head-call-name">&nbsp;Aman</span></span></a>
+    <a class="menu-btn" href="#footer-nav" data-menu-open aria-haspopup="dialog">Menu</a>
+  </div>
+</header>

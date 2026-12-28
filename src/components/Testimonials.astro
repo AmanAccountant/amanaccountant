@@ -1,0 +1,31 @@
+---
+import { testimonials, testimonialsSection as copy, visibleTestimonials } from '../content/testimonials';
+import { services } from '../content/services';
+import { production, showSamples } from '../lib/build-env';
+const shown = visibleTestimonials(testimonials, { showSamples, production });
+const serviceName = (id: string) => services.find((s) => s.id === id)?.name ?? '';
+---
+{shown.length > 0 && (
+  <section class="section wrap" id="testimonials" aria-labelledby="testimonials-h" data-quotes>
+    <h2 class="section-head" id="testimonials-h">{copy.heading}</h2>
+    <ul class="quotes" data-quotes-list>
+      {shown.map((t) => (
+        <li class="quote" data-sample={t.sample ? '' : undefined}>
+          <figure class:list={['plain', 'quote-fig', t.sample && 'has-tag']}>
+            {t.sample && <p class="tag">{copy.sampleLabel}</p>}
+            <blockquote><p>{t.quote}</p></blockquote>
+            <figcaption>
+              <strong>{t.attribution}</strong>
+              <span>{t.clientType}, {serviceName(t.service)}</span>
+              {t.incentivised && <span>{copy.incentivised}</span>}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <div class="quotes-nav" data-quotes-nav hidden>
+      <button type="button" aria-label="Previous" data-prev></button>
+      <button type="button" aria-label="Next" data-next></button>
+    </div>
+  </section>
+)}
