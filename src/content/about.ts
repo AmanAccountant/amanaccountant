@@ -1,7 +1,6 @@
-import { draft } from './draft';
 
 export const about = {
-  heading: draft('You deal directly with me, from first call to filing.'),
+  heading: 'You deal directly with me, from first call to filing.',
   text: "I'm Aman Shahid, an ACA chartered accountant with over five years of experience, including two top ten accounting firms. These are my own services, not offered on behalf of any current or former employer.",
   facts: [
     { figure: 'ACA', label: 'Chartered accountant, ICAEW' },

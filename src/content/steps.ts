@@ -1,4 +1,3 @@
-import { draft } from './draft';
 
 export const stepsSection = {
   heading: 'From a pile of paperwork to a filed return',
@@ -14,14 +13,14 @@ export const steps = [
   },
   {
     heading: 'Send me your records',
-    copy: draft('Receipts, statements and invoices, in whatever order you have them.'),
+    copy: 'Receipts, statements and invoices, in whatever order you have them.',
   },
   {
     heading: 'Check the figures',
-    copy: draft('I prepare the work and take you through it. Nothing is sent until you approve it.'),
+    copy: 'I prepare the work and take you through it. Nothing is sent until you approve it.',
   },
   {
     heading: "It's filed",
-    copy: draft('I submit it and you keep a copy for your records.'),
+    copy: 'I submit it and you keep a copy for your records.',
   },
 ];

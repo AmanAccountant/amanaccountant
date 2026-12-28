@@ -11,3 +11,5 @@ export * from './sectors';
 export * from './business';
 export * from './enquiry';
 export * from './privacy';
+// Loaded for its drafts only; pages import it directly.
+import './questionnaire';

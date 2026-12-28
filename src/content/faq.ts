@@ -1,4 +1,3 @@
-import { draft } from './draft';
 
 export const faqSection = { heading: 'Questions people ask' } as const;
 
@@ -17,7 +16,7 @@ export const faq = [
   },
   {
     q: 'What should I send with my first enquiry?',
-    a: draft('Just a line or two about what you need. Please leave out bank details and National Insurance numbers.'),
+    a: 'Just a line or two about what you need. Please leave out bank details and National Insurance numbers.',
   },
   {
     q: 'Do you give investment or pension advice?',

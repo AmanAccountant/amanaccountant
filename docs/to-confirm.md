@@ -24,17 +24,17 @@ A production build refuses to finish while draft copy or gaps remain, so nothing
 These lines were written for the build. They are not from section 6.0 of the brief. Approve each one
 by removing the `draft()` wrapper around it, or replace the words.
 
-**About** (`src/content/about.ts`)
+**About** (`src/content/about.ts`) (approved by Aman, 28 December 2026)
 
 - Heading: "You deal directly with me, from first call to filing."
 
-**How it works** (`src/content/steps.ts`)
+**How it works** (`src/content/steps.ts`) (approved by Aman, 28 December 2026)
 
 - Step 2: "Receipts, statements and invoices, in whatever order you have them."
 - Step 3: "I prepare the work and take you through it. Nothing is sent until you approve it."
 - Step 4: "I submit it and you keep a copy for your records."
 
-**Questions** (`src/content/faq.ts`)
+**Questions** (`src/content/faq.ts`) (approved by Aman, 28 December 2026)
 
 - What should I send with my first enquiry? "Just a line or two about what you need. Please leave out bank details and National Insurance numbers."
 
