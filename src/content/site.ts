@@ -1,4 +1,3 @@
-import { draft } from './draft';
 import { enquiriesOpen } from './features';
 
 export const site = {
@@ -24,7 +23,7 @@ export const nav = [
 export const hero = {
   headline: ['Accounts that add up.', "Tax that's filed."],
   lead: "I'm a chartered accountant for sole traders, landlords and small companies.",
-  primary: enquiriesOpen ? 'Make an enquiry' : draft('Get in touch'),
+  primary: enquiriesOpen ? 'Make an enquiry' : 'Get in touch',
   secondary: 'See what I can help with',
 } as const;
 

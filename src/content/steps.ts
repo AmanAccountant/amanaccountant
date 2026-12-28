@@ -1,5 +1,4 @@
 
-import { draft } from './draft';
 import { enquiriesOpen } from './features';
 
 export const stepsSection = {
@@ -14,7 +13,7 @@ export const steps = [
     heading: 'Tell me what you need',
     copy: enquiriesOpen
       ? 'Send an enquiry or call. We talk through what you need and agree the fee before any work starts.'
-      : draft('Give me a call. We talk through what you need and agree the fee before any work starts.'),
+      : 'Give me a call. We talk through what you need and agree the fee before any work starts.',
   },
   {
     heading: 'Send me your records',

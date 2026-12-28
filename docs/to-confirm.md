@@ -3,7 +3,7 @@
 Everything was built without waiting for this list. **Do not launch until the blockers are cleared.**
 A production build refuses to finish while draft copy or gaps remain, so nothing here can slip out by accident.
 
-> **Launching phone only for now.** The enquiry form and questionnaire are switched off, so their lines below do not block this launch. Still needed: the phone-only wording ("Get in touch", step 1 of How it works), the phone-only privacy notice, legal name, address, public email, and how long call notes are kept.
+> **Launching phone only for now.** The enquiry form and questionnaire are switched off, so their lines below do not block this launch. Aman approved the phone-only wording and privacy notice on 28 December 2026. Still needed: legal name, address, public email, and how long call notes are kept.
 
 ## Blocks launch
 
