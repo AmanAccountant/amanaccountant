@@ -1,9 +1,13 @@
 // The "get started" questionnaire: five questions that point to one or more of the five services.
 // The questions, answers, points and banner were approved by Aman on 28 December 2026.
 // Answers only ever point to services that exist in services.ts. Nothing here gives advice.
-import { draft } from './draft';
+import { draft as markDraft } from './draft';
+import { enquiriesOpen } from './features';
 import { clients } from './clients';
 import { finder, type Service, type ServiceId } from './services';
+
+// While the questionnaire is switched off nobody can see it, so its drafts do not hold up a launch.
+const draft = (text: string) => (enquiriesOpen ? markDraft(text) : text);
 
 export type QuestionId = 'who' | 'need' | 'records' | 'timing' | 'ahead';
 

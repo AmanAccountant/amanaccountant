@@ -1,4 +1,7 @@
 
+import { draft } from './draft';
+import { enquiriesOpen } from './features';
+
 export const stepsSection = {
   heading: 'From a pile of paperwork to a filed return',
   // The one text alternative for the picture.
@@ -9,7 +12,9 @@ export const stepsSection = {
 export const steps = [
   {
     heading: 'Tell me what you need',
-    copy: 'Send an enquiry or call. We talk through what you need and agree the fee before any work starts.',
+    copy: enquiriesOpen
+      ? 'Send an enquiry or call. We talk through what you need and agree the fee before any work starts.'
+      : draft('Give me a call. We talk through what you need and agree the fee before any work starts.'),
   },
   {
     heading: 'Send me your records',

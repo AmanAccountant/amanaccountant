@@ -20,7 +20,8 @@ export function goToForm(focus: 'service' | 'who' | null = null) {
   if (!section) return;
   section.scrollIntoView();
   history.replaceState(null, '', '#enquiry');
-  const field = focus ? $(`#f-${focus}`) : $('#f-name');
+  // With the form switched off, the phone number takes the focus.
+  const field = (focus ? $(`#f-${focus}`) : $('#f-name')) ?? $('.phone', section);
   field?.focus({ preventScroll: true });
 }
 

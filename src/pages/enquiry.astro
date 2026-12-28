@@ -7,11 +7,15 @@ import Questionnaire from '../components/Questionnaire.astro';
 import { questionnaire } from '../content/questionnaire';
 import { getSecret } from 'astro:env/server';
 import { handleEnquiry } from '../lib/enquiry-server';
+import { enquiriesOpen } from '../content/features';
 import { enquiry as copy } from '../content/enquiry';
 
 export const prerender = false;
 
-if (Astro.request.method !== 'POST') return Astro.redirect('/#enquiry', 303);
+// Switched off: a page someone left open may still post. Never say it was sent.
+if (!enquiriesOpen && (Astro.request.headers.get('accept') ?? '').includes('application/json'))
+  return Response.json({ ok: false, message: copy.failure }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+if (!enquiriesOpen || Astro.request.method !== 'POST') return Astro.redirect('/#enquiry', 303);
 
 const outcome = await handleEnquiry(Astro.request, Astro.clientAddress, {
   to: getSecret('ENQUIRY_TO'),

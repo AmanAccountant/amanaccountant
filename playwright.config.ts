@@ -8,6 +8,8 @@ export const UNCONFIGURED = 'http://localhost:3183';
 // A second configured copy for the questionnaire tests, so the two sets of tests do not share
 // one allowance of sends (the form allows five in ten minutes from one address).
 export const START_SITE = 'http://localhost:3184';
+// The phone-only version of the site: the form and questionnaire switched off.
+export const PHONE_SITE = 'http://localhost:3185';
 export const TEST_INBOX = 'private-inbox@example.test';
 
 export default defineConfig({
@@ -25,17 +27,23 @@ export default defineConfig({
   webServer: [
     { command: 'PORT=3182 node tests/mock-mail.mjs', url: `${MAIL}/__sent`, reuseExistingServer: false },
     {
-      command: `npm run build:local && HOST=localhost PORT=3181 ENQUIRY_TO=${TEST_INBOX} ENQUIRY_FROM=enquiries@example.test RESEND_API_KEY=test-key RESEND_API_URL=${MAIL} node ./dist/server/entry.mjs`,
+      command: `ENQUIRY_FORM=on npm run build:local && ENQUIRY_FORM=on HOST=localhost PORT=3181 ENQUIRY_TO=${TEST_INBOX} ENQUIRY_FROM=enquiries@example.test RESEND_API_KEY=test-key RESEND_API_URL=${MAIL} node ./dist/server/entry.mjs`,
       url: SITE,
       timeout: 180_000,
       reuseExistingServer: false,
     },
     {
-      command: `HOST=localhost PORT=3184 ENQUIRY_TO=${TEST_INBOX} ENQUIRY_FROM=enquiries@example.test RESEND_API_KEY=test-key RESEND_API_URL=${MAIL} node ./dist/server/entry.mjs`,
+      command: `ENQUIRY_FORM=on HOST=localhost PORT=3184 ENQUIRY_TO=${TEST_INBOX} ENQUIRY_FROM=enquiries@example.test RESEND_API_KEY=test-key RESEND_API_URL=${MAIL} node ./dist/server/entry.mjs`,
       url: START_SITE,
       reuseExistingServer: false,
     },
     // The same build with no email settings, to test that it fails honestly.
-    { command: 'HOST=localhost PORT=3183 node ./dist/server/entry.mjs', url: UNCONFIGURED, reuseExistingServer: false },
+    { command: 'ENQUIRY_FORM=on HOST=localhost PORT=3183 node ./dist/server/entry.mjs', url: UNCONFIGURED, reuseExistingServer: false },
+    {
+      command: 'ENQUIRY_FORM=off OUT_DIR=./dist-phone npm run build:local && ENQUIRY_FORM=off HOST=localhost PORT=3185 node ./dist-phone/server/entry.mjs',
+      url: PHONE_SITE,
+      timeout: 180_000,
+      reuseExistingServer: false,
+    },
   ],
 });

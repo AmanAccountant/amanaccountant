@@ -23,6 +23,8 @@ Choices made during the build where the brief and design system left room. Each 
 14. **The build fails if the value of `ENQUIRY_TO` appears anywhere in the output**, in any environment.
 15. **Privacy draft names Cloudflare and Resend**, because the site is set up for them. Change the wording if other providers are chosen.
 
+48. **Launching phone only, at the owner's request (28 December 2026).** The form and questionnaire are switched off in `src/content/features.ts` until email is set up. `/start`, `/enquiry-sent` and `/enquiry` lead to the phone number. The tests cover both versions.
+
 ## Launch safety
 
 16. **`draft()` and `gap()`.** Copy written for the build is wrapped in `draft()`. Facts only Aman can supply are marked with `gap()`, which prints `[[To confirm: …]]`. A production build (`SITE_ENV=production`, or any Cloudflare build that is not a preview) fails while either remains, while sample testimonials are switched on, or while any sample text is in the output.

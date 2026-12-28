@@ -71,4 +71,6 @@ Use `localhost`, not `127.0.0.1`: the form's same-origin check only trusts the s
   for `/enquiry`. Cloudflare does not apply `_headers` to server responses. A test keeps them the same.
 - Any Cloudflare build is treated as production unless `SITE_ENV=preview` or it comes from
   `cf previews deploy`. Do not weaken this to get a green build.
+- The form and questionnaire can be switched off in `src/content/features.ts`. Check both versions
+  after a change; `ENQUIRY_FORM=on` or `off` overrides the switch for a build.
 - Fonts are cached for a year. If a font file changes, rename it.

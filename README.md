@@ -77,6 +77,10 @@ Each answer can carry `points` towards one or more services:
 
 Services can only be ones in `services.ts`. To add or reword a question, edit the list; the page, the email and the summary follow. The rules that turn points into a suggestion are in `src/lib/questionnaire.ts`, and `tests/start.spec.ts` checks them.
 
+## Switch the enquiry form on or off
+
+`open` in `src/content/features.ts` controls the form and the questionnaire. While it is `false` the site is phone only, with its own privacy notice, and needs no email settings. Setting it to `true` brings back the form, the questionnaire and the form's privacy notice; their unapproved lines then block a launch again, and the three enquiry secrets must be set on Cloudflare.
+
 ## Add a testimonial
 
 Every testimonial must be real, with written permission to publish it.

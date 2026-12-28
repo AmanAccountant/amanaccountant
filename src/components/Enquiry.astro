@@ -1,6 +1,7 @@
 ---
 import EnquiryForm from './EnquiryForm.astro';
 import { enquiry as copy } from '../content/enquiry';
+import { enquiriesOpen } from '../content/features';
 import { site } from '../content/site';
 import type { EnquiryValues, EnquiryErrors } from '../lib/enquiry-schema';
 
@@ -11,9 +12,11 @@ const Heading = top ? 'h1' : 'h2';
 <section class="section wrap" id="enquiry" aria-labelledby="enquiry-h" data-enquiry-section>
   <div class="enquiry">
     <Heading id="enquiry-h">{copy.heading}</Heading>
-    <div>
-      <EnquiryForm values={values} errors={errors} failed={failed} />
-    </div>
+    {enquiriesOpen && (
+      <div>
+        <EnquiryForm values={values} errors={errors} failed={failed} />
+      </div>
+    )}
     <aside class="call" aria-label={copy.callLabel}>
       <a class="phone" href={site.phoneHref}>{site.phoneDisplay}</a>
       <div class="call-actions">

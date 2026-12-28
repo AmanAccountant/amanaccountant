@@ -2,6 +2,7 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { adapter } from './adapter';
 import generatedCss from './integrations/generated-css';
+import { enquiriesOpen } from './src/content/features';
 import launchChecks, { isProduction } from './integrations/launch-checks';
 
 const building = process.argv.includes('build');
@@ -12,6 +13,7 @@ const site =
 export default defineConfig({
   site,
   output: 'static',
+  outDir: process.env.OUT_DIR || './dist',
   adapter,
   // No sessions. Without this the Cloudflare adapter would create a key-value store for them.
   session: false,
@@ -49,7 +51,7 @@ export default defineConfig({
   },
   integrations: [
     generatedCss(),
-    sitemap({ filter: (page) => !/\/(enquiry-sent|enquiry|404)\/?$/.test(page) }),
+    sitemap({ filter: (page) => !/\/(enquiry-sent|enquiry|404)\/?$/.test(page) && (enquiriesOpen || !/\/start\/?$/.test(page)) }),
     launchChecks(),
   ],
 });

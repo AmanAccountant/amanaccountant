@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { enquiry as copy } from '../content/enquiry';
 import { site } from '../content/site';
+import { enquiriesOpen } from '../content/features';
+
+if (!enquiriesOpen) return Astro.redirect('/#enquiry');
 ---
 <Base title={copy.sentPage.title} path="/enquiry-sent" noindex>
   <div class="page wrap">

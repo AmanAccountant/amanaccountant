@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Questionnaire from '../components/Questionnaire.astro';
 import { questionnaire as copy } from '../content/questionnaire';
+import { enquiriesOpen } from '../content/features';
+
+if (!enquiriesOpen) return Astro.redirect('/#enquiry');
 ---
 <Base title={copy.title} path={copy.path} description={copy.description}>
   <Questionnaire />
